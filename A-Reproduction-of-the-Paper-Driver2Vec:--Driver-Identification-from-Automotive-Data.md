@@ -1,7 +1,10 @@
 # A Reproduction of Driver2Vec
 By: Daan Witte (INSERT STUDENT NUMBER), Wieger Helsdingen (INSERT STUDENT NUMBER), Luke Chin A Foeng (4609972)
 ## Introduction
+Driver2vec was originally posed as a more non-intrusive way of collecting driver data and using it to identify drivers through the use of a temporal convolutional network and LightGBM. This blog documents all the things that went right (and wrong) in our quest to reproduce the paper [Driver2vec: Driver Identification from Automotive Data](https://arxiv.org/abs/2102.05234). 
 ## Data Processing
+This module focused on cleaning and formatting the data in such a manner so as to make it interpretable by the rest of the model. Originally, the data used within the paper was composed of roughly 15 minute intervals at a sampling frequency of 100Hz. When this was compared to the provided dataset of 5 drivers and a 10 second interval per channel per driver, this left us with the the option to shrink the sampling interval. In the paper [Driver2vec: Driver Identification from Automotive Data](https://arxiv.org/abs/2102.05234), the training dataset made use of 10 second samples of the dataset. \\
+Data processing in our case was simply a matter of formatting the 
 ## LightGBM Model
 ## TCN Model
 ## Main File
@@ -9,5 +12,13 @@ By: Daan Witte (INSERT STUDENT NUMBER), Wieger Helsdingen (INSERT STUDENT NUMBER
 ## Optimizer Class 
 ## Predictor Class
 ## Issues
+Code was not well-documented, at all
 ## Future Improvements
 ## Conclusion
+
+[comment]: <> (@article{yang2021driver2vec,
+  title={Driver2vec: Driver identification from automotive data},
+  author={Yang, Jingbo and Zhao, Ruge and Zhu, Meixian and Hallac, David and Sodnik, Jaka and Leskovec, Jure},
+  journal={arXiv preprint arXiv:2102.05234},
+  year={2021}
+})
