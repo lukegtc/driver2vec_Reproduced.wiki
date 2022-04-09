@@ -17,8 +17,11 @@ The LightGBM overall was kept the same as we needed to see whether our reproduct
 ## Evaluator Class
 ## Optimizer Class 
 ## Predictor Class
+## Outcome
+Overall, we managed to output several values that seemed to indicate an error in our methods.
 ## Issues
-We initially attempted to decipher the code provided, but this took way way longer than expected. This can ultimately be attributed to 1) our naivety, 2) the lack of documentation, 3) discrepancies between what was mentioned in the paper and what was seen in the code. Sometimes, even the documentation in the code seemed to conflict with what was mentioned in the paper. \\
+We initially attempted to decipher the code provided, but this took way way longer than expected. This can ultimately be attributed to 1) our naivety, 2) the lack of documentation, 3) discrepancies between what was mentioned in the paper and what was seen in the code. Sometimes, even the documentation in the code seemed to conflict with what was mentioned in the paper. \
+When we started the working on reproducing the code, our initial approach was to work through the code provided and see what could be useful to know during the reproduction process. With [this](https://github.com/JingboYang/driver2vec) code, that proved to be easier said than done. We tried as best we could to whittle the script down to the essentials, but this took way longer than expected, namely due to the limited documentation (we were struggling to determine what was important to the final model). 
 
 ## Future Improvements
 ## Conclusion
