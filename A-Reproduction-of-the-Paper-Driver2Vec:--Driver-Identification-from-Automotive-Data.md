@@ -9,4 +9,5 @@ By: Daan Witte (INSERT STUDENT NUMBER), Wieger Helsdingen (INSERT STUDENT NUMBER
 ## Optimizer Class 
 ## Predictor Class
 ## Issues
+## Future Improvements
 ## Conclusion
