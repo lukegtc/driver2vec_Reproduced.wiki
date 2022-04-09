@@ -18,7 +18,8 @@ The LightGBM overall was kept the same as we needed to see whether our reproduct
 ## Optimizer Class 
 ## Predictor Class
 ## Issues
-Code was not well-documented, at all
+We initially attempted to decipher the code provided, but this took way way longer than expected. This can ultimately be attributed to 1) our naivety, 2) the lack of documentation, 3) discrepancies between what was mentioned in the paper and what was seen in the code. Sometimes, even the documentation in the code seemed to conflict with what was mentioned in the paper. \\
+
 ## Future Improvements
 ## Conclusion
 Overall, this was a great exercise in what to look for when reproducing a paper
