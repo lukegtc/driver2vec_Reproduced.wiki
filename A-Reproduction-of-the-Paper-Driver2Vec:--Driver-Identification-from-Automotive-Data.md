@@ -23,6 +23,7 @@ The LightGBM, which is inside the predict module, was kept the same overall as w
 ## Main File
 ## Evaluator Class
 ## Optimizer Class 
+The optimizer class is left unchanged overall. The Adam optimizer is used with weight decay and learning rate scheduler. 1 epoch is defined to be the training of 1 batch. Optimizing with 50 epochs resulted in a test loss of 0.8166, averaged over an entire batch.
 ## Outcome
 Overall, we managed to output several values that seemed to indicate an error in our methods.
 ## Issues
