@@ -1,5 +1,5 @@
 # A Reproduction of Driver2Vec
-By: Daan Witte (INSERT STUDENT NUMBER), Wieger Helsdingen (INSERT STUDENT NUMBER), Luke Chin A Foeng (4609972)
+By: Daan Witte (INSERT STUDENT NUMBER), Wieger Helsdingen (4547101), Luke Chin A Foeng (4609972)
 ## Introduction
 Driver2vec was originally posed as a more non-intrusive way of collecting driver data and using it to identify drivers through the use of a temporal convolutional network and LightGBM. This blog documents all the things that went right (and wrong) in our quest to reproduce the paper [Driver2vec: Driver Identification from Automotive Data](https://arxiv.org/abs/2102.05234). The original model detailed in the paper made it appear as though the test set would either be split in two, one to a Haar wavelet transform, and another to the TCN model. We later found that this was not the case. Instead, the model ended up looking like what is shown below.
 
@@ -9,19 +9,26 @@ The model starts with the total dataset and subsequently splits it into the thre
 
 ## Data Processing
 This module focused on cleaning and formatting the data in such a manner so as to make it interpretable by the rest of the model. Originally, the data used within the paper was composed of roughly 15 minute intervals at a sampling frequency of 100Hz. When this was compared to the provided dataset of 5 drivers and a 10 second interval per channel per driver, this left us with the the option to shrink the sampling interval. In the paper [Driver2vec: Driver Identification from Automotive Data](https://arxiv.org/abs/2102.05234), the training dataset made use of 10 second samples of the dataset. \
-Data processing in our case was simply a matter of formatting the data from the csv files provided into a large dictionary, where the data was segmented into terrain, which in turn was segmented into each driver's overall set of channels. 
-## LightGBM Model
-The LightGBM overall was kept the same as we needed to see whether our reproduction would properly run. 
+Data processing in our case was simply a matter of formatting the data from the csv files provided into a large dictionary, where the data was segmented into terrain, which in turn was segmented into each driver's overall set of channels. The data tensors for training, testing and evaluating are stored in the dictionary in the following way:\
+\
+_[# of terrains, # of drivers, training/testing/evaluating] = [3, 5, 3]_\
+\
+Then the training-,test- and evaluating tensor then each have 5 different segments: Original data, positive data, negative data, ground truth and some bundled additional info. The original data is compared to the positive and negative data to obtain the triplet loss, used for the backpropagation. \
+The input for the LGBM model is 80% of the data was used for training and 10% each for testing and evaluating. This corresponds to 8 seconds of training data for every driver, which totals 800 samples with the sampling frequency of 100Hz. This is then divided in batches of 36.
+## LightGBM and Predictor Class
+The LightGBM, which is inside the predict module, was kept the same overall as we needed to see whether our reproduction would properly run. However, because we recreated the data processing module from almost entirely, the formatting differed somewhat compared to the original model. This led us to changing the data processing within this module too, such that the input for the LGBM was correctly shaped. Unfortunately, the paper didn't describe this lgbm class in detail, which made reproduction difficult. The dictionary is used as input for the Predictor class, from which the training-, testing- and evaluating tensors need to be extracted. Then the model is run and the predicted outputs of all samples is concatenated such that it can be used as input for the LGBM. This input consists of two parts: The trained data, shaped (180,62), and the ground truth labels, shaped (180,1). 
+
+
 ## TCN Model
 ## Main File
 ## Evaluator Class
 ## Optimizer Class 
-## Predictor Class
 ## Outcome
 Overall, we managed to output several values that seemed to indicate an error in our methods.
 ## Issues
-We initially attempted to decipher the code provided, but this took way way longer than expected. This can ultimately be attributed to 1) our naivety, 2) the lack of documentation, 3) discrepancies between what was mentioned in the paper and what was seen in the code. Sometimes, even the documentation in the code seemed to conflict with what was mentioned in the paper. \
-When we started the working on reproducing the code, our initial approach was to work through the code provided and see what could be useful to know during the reproduction process. With [this](https://github.com/JingboYang/driver2vec) code, that proved to be easier said than done. We tried as best we could to whittle the script down to the essentials, but this took way longer than expected, namely due to the limited documentation (we were struggling to determine what was important to the final model). 
+We initially attempted to decipher the code provided, but this took way way longer than expected. This can ultimately be attributed to 1) our naivety, 2) our coding experience, 3) the lack of documentation, 4) discrepancies between what was mentioned in the paper and what was seen in the code. Sometimes, even the documentation in the code seemed to conflict with what was mentioned in the paper. \
+When we started the working on reproducing the code, our initial approach was to work through the code provided and see what could be useful to know during the reproduction process. With [this](https://github.com/JingboYang/driver2vec) code, that proved to be easier said than done. We tried as best we could to whittle the script down to the essentials, but this took way longer than expected, namely due to the limited documentation (we were struggling to determine what was important to the final model).\
+The lack of documentation turned out to be a very significant contributor to the coding delay as the data was formatted somewhat differently in our case. This led us to go through the entire code and adjust where necessary. In order to do this, it's important to have sufficient documentation from the paper, but unfortunately this was often not the case.
 
 ## Future Improvements
 ## Conclusion
