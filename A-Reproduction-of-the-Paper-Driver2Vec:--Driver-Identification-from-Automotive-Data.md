@@ -15,11 +15,16 @@ _[# of terrains, # of drivers, training/testing/evaluating] = [3, 5, 3]_\
 \
 Then the training-,test- and evaluating tensor then each have 5 different segments: Original data, positive data, negative data, ground truth and some bundled additional info. The original data is compared to the positive and negative data to obtain the triplet loss, used for the backpropagation. \
 The input for the LGBM model is 80% of the data was used for training and 10% each for testing and evaluating. This corresponds to 8 seconds of training data for every driver, which totals 800 samples with the sampling frequency of 100Hz. This is then divided in batches of 36.
+
 ## LightGBM and Predictor Class
 The LightGBM, which is inside the predict module, was kept the same overall as we needed to see whether our reproduction would properly run. However, because we recreated the data processing module from almost entirely, the formatting differed somewhat compared to the original model. This led us to changing the data processing within this module too, such that the input for the LGBM was correctly shaped. Unfortunately, the paper didn't describe this lgbm class in detail, which made reproduction difficult. The dictionary is used as input for the Predictor class, from which the training-, testing- and evaluating tensors need to be extracted. Then the model is run and the predicted outputs of all samples is concatenated such that it can be used as input for the LGBM. This input consists of two parts: The trained data, shaped (180,62), and the ground truth labels, shaped (180,1). 
 
 
 ## TCN Model
+We worked quite some time on figuring out the TCN Model. In the beginning, a couple of shape issues were encountered. In the original code, a comment is written at the start of the TCN forward function, which mentions that the input shape is supposed to be N, C, L format. Where N is the number of samples (being 1), C the number of channels (being 62) and L the channel length (being 100). The number of channels has increased to 62 here because initially the data is processed through the wavelet.py function. This basically copies the original data, passes it through a Haar wavelet and stacks it vertically below the original data. This increases the size from (5,31,100) to (5,62,100). \
+
+This comment on the required input shape of NCL, seemed to be wrong. As in the following if statement, the supposedly NCL shaped data was split in dim=2 over the predefined channel size of 31. We would now be splitting the L dimension over 31, though we should be splitting it in the C dimension as this would create 2 tensors of size (5,100,31). So it was found out that the initial input shape was supposed to be NLC and this was changed in the implementation.  
+
 ## Main File
 ## Evaluator Class
 ## Optimizer Class 
