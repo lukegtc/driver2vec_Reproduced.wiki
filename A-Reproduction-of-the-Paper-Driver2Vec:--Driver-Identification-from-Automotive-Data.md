@@ -3,7 +3,7 @@ By: Daan Witte (INSERT STUDENT NUMBER), Wieger Helsdingen (4547101), Luke Chin A
 ## Introduction
 Driver2vec was originally posed as a more non-intrusive way of collecting driver data and using it to identify drivers through the use of a temporal convolutional network and LightGBM. This blog documents all the things that went right (and wrong) in our quest to reproduce the paper [Driver2vec: Driver Identification from Automotive Data](https://arxiv.org/abs/2102.05234). The original model detailed in the paper made it appear as though the test set would either be split in two, one to a Haar wavelet transform, and another to the TCN model. We later found that this was not the case. Instead, the model ended up looking like what is shown below.
 
-<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/TCNModel.drawio.png" alt="drawing" width="800"/>
+<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/TCNModeldiagram.png" alt="drawing" width="800"/>
 
 The model starts with the total dataset and subsequently splits it into the three sets. The training set is then split into 1 second chunks that are shifted by 0.2 seconds, so that the previous and current chunks share some data, while the current and future share a segment as well.
 
