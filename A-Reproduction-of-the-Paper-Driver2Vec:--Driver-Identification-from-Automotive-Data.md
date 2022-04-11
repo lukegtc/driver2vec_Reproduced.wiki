@@ -23,6 +23,11 @@ This comment on the required TCN input shape of NCL, seemed to be wrong. As in t
 
 The first split of the data is then permuted back to N, C, L shape and processed through the TCN model. The second split (which is split one more time in the L dimension) is first processed through a Linear FC layer after which it is also permuted to N, C, L shape. A function was written by us to concatenate the TCN tensor and two FC tensors together, this was done as the original concatenation loop also gave some issues. This concatenation creates the embedding of size (62,100) required for further evaluation (using Triplet Loss) and prediction (using LightGBM). 
 
+## Optimizer Class 
+The optimizer class is left unchanged overall. The Adam optimizer is used with weight decay and learning rate scheduler. 1 epoch is defined to be the training of 1 batch. Optimizing with 50 epochs resulted in a test loss of 0.8166, averaged over an entire batch.
+
+## Evaluator Class
+The evaluator.py file was reproduced. In the new version, a separate Evaluator class is created...
 
 ## LightGBM and Predictor Class
 The LightGBM, which is inside the predict module, was kept the same overall as we needed to see whether our reproduction would properly run. However, because we recreated the data processing module from almost entirely, the formatting differed somewhat compared to the original model. This led us to changing the data processing within this module too, such that the input for the LGBM was correctly shaped. Unfortunately, the paper didn't describe this lgbm class in detail, which made reproduction difficult. The dictionary is used as input for the Predictor class, from which the training-, testing- and evaluating tensors need to be extracted. Then the model is run and the predicted outputs of all samples is concatenated such that it can be used as input for the LGBM. This input consists of two parts: The trained data, shaped (180,62), and the ground truth labels, shaped (180,1). 
@@ -32,9 +37,7 @@ The LightGBM, which is inside the predict module, was kept the same overall as w
 
 
 ## Main File
-## Evaluator Class
-## Optimizer Class 
-The optimizer class is left unchanged overall. The Adam optimizer is used with weight decay and learning rate scheduler. 1 epoch is defined to be the training of 1 batch. Optimizing with 50 epochs resulted in a test loss of 0.8166, averaged over an entire batch.
+
 ## Outcome
 Overall, we managed to output several values that seemed to indicate an error in our methods.
 ## Issues
