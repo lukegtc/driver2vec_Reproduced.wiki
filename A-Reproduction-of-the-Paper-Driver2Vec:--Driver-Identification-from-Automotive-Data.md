@@ -16,7 +16,7 @@ _[# of terrains, # of drivers, training/testing/evaluating] = [3, 5, 3]_\
 Then the training-,test- and evaluating tensor then each have 5 different segments: Original data, positive data, negative data, ground truth and some bundled additional info. The original data is compared to the positive and negative data to obtain the triplet loss, used for the backpropagation. \
 The input for the LGBM model is 80% of the data was used for training and 10% each for testing and evaluating. This corresponds to 8 seconds of training data for every driver, which totals 800 samples with the sampling frequency of 100Hz.
 
-This training set of 800 data points is then divided in intervals of length 100 with an interval gap of 0.2 seconds (being 20 data points). This distribution of data sample over the training set, shown in the following diagram, allows for 36 different training samples in a total training set of length 800.
+This training set of 800 data points is then divided in intervals of length 100 with an interval gap of 0.2 seconds (being 20 data points). This distribution of training samples over the training set, shown in the following diagram, allows for 36 different training samples in a total training set of length 800.
 
 <img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/Datadistribution.png" alt="drawing" width="600"/>
 
