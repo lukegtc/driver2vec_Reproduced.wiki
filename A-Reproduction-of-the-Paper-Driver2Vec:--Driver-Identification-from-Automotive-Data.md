@@ -18,7 +18,7 @@ The input for the LGBM model is 80% of the data was used for training and 10% ea
 
 This training set of 800 data points is then divided in intervals of length 100 with an interval gap of 0.2 seconds (being 20 data points). This distribution of data sample over the training set, shown in the following diagram, allows for 36 different training samples in a total training set of length 800.
 
-<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/DatasamplesNew.png" alt="drawing" width="800"/>
+<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/Datadistribution.png" alt="drawing" width="600"/>
 
 ## TCN Model
 We worked quite some time on figuring out the TCN Model. In the beginning, a couple of shape issues were encountered. In the original code, a comment is written at the start of the TCN forward function, which mentions that the input shape is supposed to be N, C, L format. Where N is the number of samples (being 1), C the number of channels (being 62) and L the channel length (being 100). The number of channels has increased to 62 here because initially the data is processed through the wavelet.py function. This basically copies the original data, passes it through a Haar wavelet and stacks it vertically below the original data. This increases the size from (5,100,31) to (5,100,62). It took a while before this was realized as Figure 1 in the paper makes it seem as the Haar wavelet and TCN are completely separate. But like mentioned in the Introduction of this blogpost, this is not really true in the code so a new pseudocode structure is proposed where all the data goes through a Haar wavelet block (where it is copied and only the copy is filtered).
