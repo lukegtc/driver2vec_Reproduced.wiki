@@ -52,6 +52,14 @@ The lack of documentation turned out to be a very significant contributor to the
 While working on this, it was also found that there were issues with the shape of the dataset. Namely, the tutorial terrain set had some issues as the shape was found to be 5 x 31 x 231 as opposed to the expected 5 x 31 x 1000. This was even though the "tutorial" csv file did have the right dimensions. Several methods were attempted to fix this issue, including interpreting this csv file as an excel spread sheet, but this seemed to have no effect on the interpreting the "invisible" component of the dataset. This led us to simply continue with the "highway", "urban", and "suburban" terrain sets.
 
 ## Future Improvements
+Due to the issues that arose during the reproduction process of this code, several improvements to some methods used during this project could be made use of.
+### Data Processing
+### Code Structure
+The current code structure is extremely simple, and there are still signs of hard-coded script everywhere. This would be an issue for future reproductions were they to be dependent on our script. This issue can easily be alleviated by going through the script further and creating functions and/or classes for the hard-coded script, so as to containerize it a bit more. This would help streamline future reproductions.\
+Documentation can also be further implemented as this is key to any successful reproduction.
+### Logistics
+Over the course of the reproduction, several conflicts arose dealing with version control of the assignment. This was only a problem early on as some members were unfamiliar with github and its processes. This issue was resolved fairly quickly. The tasks can also be distributed a bit more logically, as the initial planned distribution seemed fairly simplified as we did not anticipate the code to be as lacking in documentation as it was.
+### Parameter Grouping
 ## Conclusion
 Overall, this was a great exercise in what to look for when reproducing a paper
 [comment]: <> (@article{yang2021driver2vec,
