@@ -51,6 +51,8 @@ When we started the working on reproducing the code, our initial approach was to
 The lack of documentation turned out to be a very significant contributor to the coding delay as the data was formatted somewhat differently in our case. This led us to go through the entire code and adjust where necessary. In order to do this, it's important to have sufficient documentation from the paper, but unfortunately this was often not the case.\
 While working on this, it was also found that there were issues with the shape of the dataset. Namely, the tutorial terrain set had some issues as the shape was found to be 5 x 31 x 231 as opposed to the expected 5 x 31 x 1000. This was even though the "tutorial" csv file did have the right dimensions. Several methods were attempted to fix this issue, including interpreting this csv file as an excel spread sheet, but this seemed to have no effect on the interpreting the "invisible" component of the dataset. This led us to simply continue with the "highway", "urban", and "suburban" terrain sets.
 
+<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/Figure_1.png" alt="drawing" width="800"/>
+
 ## Future Improvements
 Due to the issues that arose during the reproduction process of this code, several improvements to some methods used during this project could be made use of.
 ### Data Processing
