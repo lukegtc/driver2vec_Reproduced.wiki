@@ -26,6 +26,9 @@ The first split of the data is then permuted back to N, C, L shape and processed
 ## New Model Structure
 After reshaping many tensors, creating our own Data Processing functions and rewriting parts of the model leading up to the optimizer, we felt that it was useful to create a new more elaborate flow diagram of the entire model. The group believed that it would provide additional clarity to what is described in Figure 1 of the paper, also including tensor sizes for each part of the Driver2Vec model. In our eyes, the model in the Driver2Vec code is structured as shown below. We hope that this can contribute to model understanding in future reproducibility studies.
 
+<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/TCNModeldiagram.png" alt="drawing" width="800"/>
+
+
 ## Optimizer Class 
 The optimizer class is left unchanged overall. The Adam optimizer is used with weight decay and learning rate scheduler. 1 epoch is defined to be the training of 1 batch. Optimizing with 50 epochs resulted in a test loss of 0.8166, averaged over an entire batch.
 
@@ -43,7 +46,8 @@ The LightGBM, which is inside the predict module, was kept the same overall as w
 
 ## Outcome
 Overall, we managed to output several values that seemed to indicate an error in our methods.
-<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/TCNModeldiagram.png" alt="drawing" width="800"/>
+
+<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/Figure_1.png" alt="drawing" width="800"/>
 
 
 ## Issues
@@ -52,7 +56,6 @@ When we started the working on reproducing the code, our initial approach was to
 The lack of documentation turned out to be a very significant contributor to the coding delay as the data was formatted somewhat differently in our case. This led us to go through the entire code and adjust where necessary. In order to do this, it's important to have sufficient documentation from the paper, but unfortunately this was often not the case.\
 While working on this, it was also found that there were issues with the shape of the dataset. Namely, the tutorial terrain set had some issues as the shape was found to be 5 x 31 x 231 as opposed to the expected 5 x 31 x 1000. This was even though the "tutorial" csv file did have the right dimensions. Several methods were attempted to fix this issue, including interpreting this csv file as an excel spread sheet, but this seemed to have no effect on the interpreting the "invisible" component of the dataset. This led us to simply continue with the "highway", "urban", and "suburban" terrain sets.
 
-<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/Figure_1.png" alt="drawing" width="800"/>
 
 ## Future Improvements
 Due to the issues that arose during the reproduction process of this code, several improvements to some methods used during this project could be made use of.
