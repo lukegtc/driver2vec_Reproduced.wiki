@@ -60,17 +60,13 @@ While working on this, it was also found that there were issues with the shape o
 ## Future Improvements
 Due to the issues that arose during the reproduction process of this code, several improvements to some methods used during this project could be made use of.
 ### Data Processing
+The Data Processing Class was roughly implemented and there could have been a more efficient way of organizing and processing the data. For example, since the function used to generate the Haar wavelets was extensively used throughout the code, it would have made more sense to incorporate it within the data processing file and to make use of it within the Data Processing and appending it to the data dictionary as the training, eval, and test samples were implemented.
 ### Code Structure
 The current code structure is extremely simple, and there are still signs of hard-coded script everywhere. This would be an issue for future reproductions were they to be dependent on our script. This issue can easily be alleviated by going through the script further and creating functions and/or classes for the hard-coded script, so as to containerize it a bit more. This would help streamline future reproductions.\
 Documentation can also be further implemented as this is key to any successful reproduction.
 ### Logistics
 Over the course of the reproduction, several conflicts arose dealing with version control of the assignment. This was only a problem early on as some members were unfamiliar with github and its processes. This issue was resolved fairly quickly. The tasks can also be distributed a bit more logically, as the initial planned distribution seemed fairly simplified as we did not anticipate the code to be as lacking in documentation as it was.
 ### Parameter Grouping
+The parameters included in the main file were hard-coded, and should be placed in an organized dataframe such as a dictionary of sorts. This would shrink the code down. This dictionary could be placed in the constants file as these values would not be changed during the training, evaluation or testing phases.
 ## Conclusion
-Overall, this was a great exercise in what to look for when reproducing a paper
-[comment]: <> (@article{yang2021driver2vec,
-  title={Driver2vec: Driver identification from automotive data},
-  author={Yang, Jingbo and Zhao, Ruge and Zhu, Meixian and Hallac, David and Sodnik, Jaka and Leskovec, Jure},
-  journal={arXiv preprint arXiv:2102.05234},
-  year={2021}
-})
+Overall, this was a great exercise in what to look for when reproducing a paper, as well as how to organize our efforts in reproducing such a paper. We were able to some loss values, but were unable to properly validate them due to our initial lack of understanding of how to approach this reproduction. 
