@@ -26,8 +26,6 @@ The first split of the data is then permuted back to N, C, L shape and processed
 ## New Model Structure
 After reshaping many tensors, creating our own Data Processing functions and rewriting parts of the model leading up to the optimizer, we felt that it was useful to create a new more elaborate flow diagram of the entire model. The group believed that it would provide additional clarity to what is described in Figure 1 of the paper, also including tensor sizes for each part of the Driver2Vec model. In our eyes, the model in the Driver2Vec code is structured as shown below. We hope that this can contribute to model understanding in future reproducibility studies.
 
-<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/TCNModeldiagram.png" alt="drawing" width="800"/>
-
 ## Optimizer Class 
 The optimizer class is left unchanged overall. The Adam optimizer is used with weight decay and learning rate scheduler. 1 epoch is defined to be the training of 1 batch. Optimizing with 50 epochs resulted in a test loss of 0.8166, averaged over an entire batch.
 
@@ -45,6 +43,9 @@ The LightGBM, which is inside the predict module, was kept the same overall as w
 
 ## Outcome
 Overall, we managed to output several values that seemed to indicate an error in our methods.
+<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/TCNModeldiagram.png" alt="drawing" width="800"/>
+
+
 ## Issues
 We initially attempted to decipher the code provided, but this took way way longer than expected. This can ultimately be attributed to 1) our naivety, 2) our coding experience, 3) the lack of documentation, 4) discrepancies between what was mentioned in the paper and what was seen in the code. Sometimes, even the documentation in the code seemed to conflict with what was mentioned in the paper. \
 When we started the working on reproducing the code, our initial approach was to work through the code provided and see what could be useful to know during the reproduction process. With [this](https://github.com/JingboYang/driver2vec) code, that proved to be easier said than done. We tried as best we could to whittle the script down to the essentials, but this took way longer than expected, namely due to the limited documentation (we were struggling to determine what was important to the final model).\
