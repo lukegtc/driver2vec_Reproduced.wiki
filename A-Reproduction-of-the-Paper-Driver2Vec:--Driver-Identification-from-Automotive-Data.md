@@ -20,7 +20,7 @@ The first split of the data is then permuted back to N, C, L shape and processed
 ## New Model Structure
 After reshaping many tensors, creating our own Data Processing functions and rewriting parts of the model leading up to the optimizer, we felt that it was useful to create a new more elaborate flow diagram of the entire model. The group believed that it would provide additional clarity to what is described in Figure 1 of the paper, also including tensor sizes for each part of the Driver2Vec model. In our eyes, the model in the Driver2Vec code is structured as shown below. We hope that this can contribute to model understanding in future reproducibility studies.
 
-<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/TCNModeldiagram.png" alt="drawing" width="800"/>
+<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/TCNModeldiagram.png" alt="drawing" width="1000"/>
 
 
 ## Optimizer Class 
@@ -43,7 +43,7 @@ The LightGBM, which is inside the predict module, was kept the same overall as w
 ## Outcome
 Overall, we managed to output several values that seemed to indicate an error in our methods.
 
-<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/Figure_1.png" alt="drawing" width="800"/>
+<img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/Figure_1.png" alt="drawing" width="1000"/>
 
 
 ## Issues
@@ -73,4 +73,6 @@ The parameters included in the main file were hard-coded, and should be placed i
 In the end, we had not enough time to evaluate the accuracy of our optimizer as well as possible. We are currently getting logical loss values, but functions like the p-way confusion matrix should definitely be fixed in future reproduction. It should be figured out how this confusion matrix is exactly calculated, what the driver mask should like and how the shapes are processed in general.
 
 ## Conclusion
-Overall, this was a great exercise in what to look for when reproducing a paper, as well as how to organize our efforts in reproducing such a paper. We were able to some loss values, but were unable to properly validate them due to our initial lack of understanding of how to approach this reproduction. 
+Overall, this was a great exercise in what to look for when reproducing a paper, as well as how to organize our efforts in reproducing such a paper. Taking a long time deciphering all the different files, classes and functions present in the original code, we were able to find out what was relevant to our reproduction and what wasn't. Furthermore, because there were challenges along in the way in shapes of datasets and other tensor shapes throughout the model, we not only simplified the code but also rewrote a lot of functions. Things like the main python file, the data processing, the triplet loss function and parts of the TCN / Haar wavelet were rewriting to suit our new process. A new model structure was proposed, including the shape of the training, evaluation and test set throughout the model, which we hope would aid future reproducibility studies in their understanding of the problem at hand.
+
+After much rewriting, simplifying and tweaking the code, we were finally able to get some results out of the model. Being able to plot the loss function throughout the optimization steps and showing that it was actually decreasing, gave us some indication that the model might be behaving as it should. Unfortunately, we were unable to properly validate these results due to time constraints but would definitely see it as a great addition for any future work. Fixing functions like the p-way confidence matrix to our outcome would allow us to better tweak the optimizer for the best performance on this small dataset. Although improvements can still be made, we are very happy to have been able to get the optimizer running and to be able to show an actual outcome of the model. Group 67 definitely learned a lot!
