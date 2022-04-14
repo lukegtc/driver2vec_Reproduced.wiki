@@ -41,11 +41,11 @@ With the model that we reproduced as explained in the above sections, we managed
 
 Causes that we can think of for these bad output values are the following:
 
-⋅⋅* The curve contains high variances, which might suggest an unstable optimisation. This could perhaps be mitigated with the use of the learning rate scheduler. 
+1. The curve contains high variances, which might suggest an unstable optimisation. This could perhaps be mitigated with the use of the learning rate scheduler. 
 
-⋅⋅* A small data set is used for training; a batch of 36 samples for each driver. When optimising, this batch of samples is repeated every time, which might also be one of the causes for the high variances and slow decrease of the loss.
+2. A small data set is used for training; a batch of 36 samples for each driver. When optimising, this batch of samples is repeated every time, which might also be one of the causes for the high variances and slow decrease of the loss.
 
-⋅⋅* The predictor is called after every 50 optimisation steps. We thought it is more logical to set this number to 36, so that the prediction is called after every batch of samples. Looking at \autoref{fig:loss_1}, this unfortunately didn't improve any results. 
+3. The predictor is called after every 50 optimisation steps. We thought it is more logical to set this number to 36, so that the prediction is called after every batch of samples. Looking at the second figure, this unfortunately didn't improve any results. 
 
 <img src="https://github.com/lukegtc/driver2vec_Reproduced/blob/master/wiki_images/Figure_1.png" alt="drawing" width="1000"/>
 
