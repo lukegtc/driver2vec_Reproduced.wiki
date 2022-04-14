@@ -1,5 +1,5 @@
 # A Reproduction of Driver2Vec
-By: Daan Witte (INSERT STUDENT NUMBER), Wieger Helsdingen (4547101), Luke Chin A Foeng (4609972)
+By: Daan Witte (4670302), Wieger Helsdingen (4547101), Luke Chin A Foeng (4609972)
 ## Introduction
 Driver2vec was originally posed as a more non-intrusive way of collecting driver data and using it to identify drivers through the use of a temporal convolutional network and LightGBM. Using the original paper and code of the Driver2Vec model, our group embarked on a journey to reproduce and simplify this engaging model. Aspects like, figuring out how data was loaded, processed and used throughout the model, were challenging at first. But in the end, led to us having to understand the model on a detailed level before being able to implement it. Issues were encountered in for example the required shape of the data, how this data was used throughout the model and what the output of the TCN model should be. This led to the group rewriting a big chunk of the code, in order to simplify the process. This blog documents all the things that went right (and wrong) in our quest to reproduce the paper [Driver2vec: Driver Identification from Automotive Data](https://arxiv.org/abs/2102.05234).
 
