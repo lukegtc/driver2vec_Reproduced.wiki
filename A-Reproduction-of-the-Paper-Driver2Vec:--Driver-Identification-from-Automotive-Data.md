@@ -55,11 +55,13 @@ Overall, we managed to output several values that seemed to indicate an error in
 ## Issues
 We initially attempted to decipher the code provided, but this took way way longer than expected. This can ultimately be attributed to 1) our naivety, 2) our coding experience, 3) the lack of documentation, 4) discrepancies between what was mentioned in the paper and what was seen in the code. Sometimes, even the documentation in the code seemed to conflict with what was mentioned in the paper.
 
-When we started the working on reproducing the code, our initial approach was to work through the code provided and see what could be useful to know during the reproduction process. With [this](https://github.com/JingboYang/driver2vec) code, that proved to be easier said than done. We tried as best we could to whittle the script down to the essentials, but this took way longer than expected, namely due to the limited documentation (we were struggling to determine what was important to the final model).
+When we started working on reproducing the code, our initial approach was to work through the code provided and see what would be useful to know during the reproduction process. With [this](https://github.com/JingboYang/driver2vec) code, that proved to be easier said than done. We tried as best we could to whittle the script down to the essentials, but this took way longer than expected, namely due to the limited documentation (we were struggling to determine what was important to the final model).
 
 The lack of documentation turned out to be a very significant contributor to the coding delay as the data was formatted somewhat differently in our case. This led us to go through the entire code and adjust where necessary. In order to do this, it's important to have sufficient documentation from the paper, but unfortunately this was often not the case.
 
 While working on this, it was also found that there were issues with the shape of the dataset. Namely, the tutorial terrain set had some issues as the shape was found to be 5 x 31 x 231 as opposed to the expected 5 x 31 x 1000. This was even though the "tutorial" csv file did have the right dimensions. Several methods were attempted to fix this issue, including interpreting this csv file as an excel spread sheet, but this seemed to have no effect on the interpreting the "invisible" component of the dataset. This led us to simply continue with the "highway", "urban", and "suburban" terrain sets.
+
+We are happy to have found actual results in the end, being able to show a decreasing loss over time, but also realize that we can still improve quite a bit.
 
 
 ## Future Improvements
@@ -73,5 +75,8 @@ Documentation can also be further implemented as this is key to any successful r
 Over the course of the reproduction, several conflicts arose dealing with version control of the assignment. This was only a problem early on as some members were unfamiliar with github and its processes. This issue was resolved fairly quickly. The tasks can also be distributed a bit more logically, as the initial planned distribution seemed fairly simplified as we did not anticipate the code to be as lacking in documentation as it was.
 #### Parameter Grouping
 The parameters included in the main file were hard-coded, and should be placed in an organized dataframe such as a dictionary of sorts. This would shrink the code down. This dictionary could be placed in the constants file as these values would not be changed during the training, evaluation or testing phases.
+#### Addition Evaluation Functions
+In the end, we had not enough time to evaluate the accuracy of our optimizer as well as possible. We are currently getting logical loss values, but functions like the p-way confusion matrix should definitely be fixed in future reproduction. It should be figured out how this confusion matrix is exactly calculated, what the driver mask should like and how the shapes are processed in general.
+
 ## Conclusion
 Overall, this was a great exercise in what to look for when reproducing a paper, as well as how to organize our efforts in reproducing such a paper. We were able to some loss values, but were unable to properly validate them due to our initial lack of understanding of how to approach this reproduction. 
