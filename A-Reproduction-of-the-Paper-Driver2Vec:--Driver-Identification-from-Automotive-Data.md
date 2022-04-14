@@ -75,7 +75,7 @@ Documentation can also be further implemented as this is key to any successful r
 Over the course of the reproduction, several conflicts arose dealing with version control of the assignment. This was only a problem early on as some members were unfamiliar with github and its processes. This issue was resolved fairly quickly. The tasks can also be distributed a bit more logically, as the initial planned distribution seemed fairly simplified as we did not anticipate the slight lack of documentation.
 #### Parameter Grouping
 The parameters included in the main file were hard-coded, and should be placed in an organized dataframe such as a dictionary of sorts. This would shrink the code down. This dictionary could be placed in the constants file as these values would not be changed during the training, evaluation or testing phases.
-#### Addition Evaluation Functions
+#### Additional Evaluation Functions
 In the end, we had not enough time to evaluate the accuracy of our optimizer as well as possible. We are currently getting logical loss values, but functions like the p-way confusion matrix should definitely be fixed in future reproduction. It should be figured out how this confusion matrix is exactly calculated, what the driver mask should like and how the shapes are processed in general.
 
 ## Conclusion
